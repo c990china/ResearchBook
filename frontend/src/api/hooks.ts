@@ -136,6 +136,8 @@ export function useUpdateNotebook() {
       qc.setQueryData(keys.notebook(nb.id), nb);
       return qc.invalidateQueries({ queryKey: keys.notebooks });
     },
+    // Lưu hỏng (vd. đổi tên) thì tên cũ quay lại - phải báo cho người dùng biết vì sao.
+    onError: (e) => toast((e as Error).message, "error"),
   });
 }
 

@@ -161,10 +161,25 @@ export default function SourcesPanel({
       .finally(refresh);
   };
   const setSourceFolders = async (sourceId: string, folderIds: string[]) => {
+    // Cập nhật danh sách thư mục ngay trước khi gửi: tick hai thư mục liên tiếp cho cùng một nguồn thì lần thứ hai
+    // đọc danh sách đã có thay đổi của lần thứ nhất (nếu không, nó gửi danh sách cũ và làm mất lần tick trước).
+    const wanted = new Set(folderIds);
+    qc.setQueryData<SourceFolder[]>(keys.folders(notebookId), (cur) =>
+      cur?.map((f) => {
+        const has = f.source_ids.includes(sourceId);
+        const should = wanted.has(f.id);
+        if (has === should) return f;
+        return {
+          ...f,
+          source_ids: should ? [...f.source_ids, sourceId] : f.source_ids.filter((id) => id !== sourceId),
+        };
+      }),
+    );
     try {
       applyFolders(await api.setSourceFolders(notebookId, sourceId, folderIds));
     } catch (e) {
       toast((e as Error).message, "error");
+      void qc.invalidateQueries({ queryKey: keys.folders(notebookId) });
     }
   };
   const createFolder = async (name: string): Promise<SourceFolder | null> => {
@@ -290,7 +305,11 @@ export default function SourcesPanel({
                   if (el) el.indeterminate = someOn && !allOn;
                 }}
                 onChange={async (e) => {
-                  await api.setSourcesEnabled(notebookId, e.target.checked);
+                  try {
+                    await api.setSourcesEnabled(notebookId, e.target.checked);
+                  } catch (err) {
+                    toast((err as Error).message, "error");
+                  }
                   await refresh();
                 }}
                 className="rb-checkbox"

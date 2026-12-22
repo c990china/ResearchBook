@@ -240,23 +240,40 @@ export default function StudioPanel({
     onExpand?.(false);
   };
 
+  // Hộp thoại mẫu prompt nằm ngoài nhánh "đang mở ghi chú": bấm mẫu trên một nguồn khi ghi chú đang mở vẫn phải hiện
+  // hộp thoại (Dialog vẽ qua portal nên đặt ở đâu cũng phủ toàn màn hình).
+  const templatesDialog = dialog === "templates" && (
+    <TemplatesDialog
+      notebookId={notebookId}
+      source={templateSource}
+      onClose={() => {
+        setDialog(null);
+        setTemplateSource(null);
+      }}
+      onRun={(task, label, options) => runTask(task, label, undefined, options)}
+    />
+  );
+
   if (opened) {
     return (
-      <NoteEditor
-        key={opened.id}
-        note={opened}
-        onBack={closeNote}
-        onCite={onCite}
-        onCollapse={expanded ? undefined : onCollapse}
-        expanded={expanded}
-        onExpand={onExpand}
-        onSaved={refresh}
-        onDeleted={async () => {
-          closeNote();
-          await refresh();
-          await qc.invalidateQueries({ queryKey: keys.messages(notebookId) });
-        }}
-      />
+      <>
+        <NoteEditor
+          key={opened.id}
+          note={opened}
+          onBack={closeNote}
+          onCite={onCite}
+          onCollapse={expanded ? undefined : onCollapse}
+          expanded={expanded}
+          onExpand={onExpand}
+          onSaved={refresh}
+          onDeleted={async () => {
+            closeNote();
+            await refresh();
+            await qc.invalidateQueries({ queryKey: keys.messages(notebookId) });
+          }}
+        />
+        {templatesDialog}
+      </>
     );
   }
 
@@ -348,17 +365,7 @@ export default function StudioPanel({
             )}
           </div>
 
-          {dialog === "templates" && (
-            <TemplatesDialog
-              notebookId={notebookId}
-              source={templateSource}
-              onClose={() => {
-                setDialog(null);
-                setTemplateSource(null);
-              }}
-              onRun={(task, label, options) => runTask(task, label, undefined, options)}
-            />
-          )}
+          {templatesDialog}
           {dialog === "audio" && (
             <AudioDialog
               notebookId={notebookId}
