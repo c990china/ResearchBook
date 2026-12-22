@@ -412,8 +412,8 @@ function useNotebookActions(nb: Notebook) {
   const remove = useDeleteNotebook();
   const onError = (e: Error) => toast(e.message, "error");
   return {
-    rename: (title: string) => update.mutate({ id: nb.id, title }, { onError }),
-    setEmoji: (emoji: string) => update.mutate({ id: nb.id, emoji }, { onError }),
+    rename: (title: string) => update.mutate({ id: nb.id, title }),
+    setEmoji: (emoji: string) => update.mutate({ id: nb.id, emoji }),
     remove: async () => {
       const ok = await askConfirm({
         title: t("Xoá notebook?"),

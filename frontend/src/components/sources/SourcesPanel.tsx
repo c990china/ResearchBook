@@ -160,7 +160,11 @@ export default function SourcesPanel({
       .catch((e) => toast((e as Error).message, "error"))
       .finally(refresh);
   };
+  // Số phiên bản theo từng nguồn: phản hồi cũ về sau bị bỏ qua, không đè lần tick mới hơn.
+  const folderVersion = useRef(new Map<string, number>());
   const setSourceFolders = async (sourceId: string, folderIds: string[]) => {
+    const version = (folderVersion.current.get(sourceId) ?? 0) + 1;
+    folderVersion.current.set(sourceId, version);
     // Cập nhật danh sách thư mục ngay trước khi gửi: tick hai thư mục liên tiếp cho cùng một nguồn thì lần thứ hai
     // đọc danh sách đã có thay đổi của lần thứ nhất (nếu không, nó gửi danh sách cũ và làm mất lần tick trước).
     const wanted = new Set(folderIds);
@@ -176,8 +180,10 @@ export default function SourcesPanel({
       }),
     );
     try {
-      applyFolders(await api.setSourceFolders(notebookId, sourceId, folderIds));
+      const list = await api.setSourceFolders(notebookId, sourceId, folderIds);
+      if (folderVersion.current.get(sourceId) === version) applyFolders(list);
     } catch (e) {
+      if (folderVersion.current.get(sourceId) !== version) return;
       toast((e as Error).message, "error");
       void qc.invalidateQueries({ queryKey: keys.folders(notebookId) });
     }

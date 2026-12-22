@@ -692,7 +692,7 @@ function NotebookHero({ nb, roomy = false, className = "" }: { nb: Notebook; roo
       <div className="rounded-2xl border border-line/80 bg-subtle/20 px-5 pb-4 pt-4 sm:px-6">
         <EmojiButton
           value={nb.emoji}
-          onChange={(emoji) => update.mutate({ id: nb.id, emoji }, { onError: (e) => toast(e.message, "error") })}
+          onChange={(emoji) => update.mutate({ id: nb.id, emoji })}
           title={t("Đổi biểu tượng")}
           className="-ml-2 flex size-[56px] items-center justify-center rounded-2xl text-[40px] leading-none"
         />
