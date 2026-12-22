@@ -1,4 +1,5 @@
 {
+ "Mở mẫu prompt khi đang xem ghi chú, báo lỗi khi chọn nguồn hoặc đổi tên, và giữ các thư mục vừa chọn liên tiếp.": "查看笔记时也能打开提示词模板，选择来源或重命名失败时显示错误，并保留快速连续选择的文件夹。",
  "\"price\" phải là object {example}": "\"price\" 必须是对象 {example}",
  "\"{field}\" là bắt buộc": "\"{field}\" 为必填项",
  "\"{field}\" phải là số >= 0 (USD / 1 triệu token)": "\"{field}\" 必须是 >= 0 的数字（美元 / 每百万 token）",

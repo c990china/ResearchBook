@@ -1,4 +1,5 @@
 {
+ "Mở mẫu prompt khi đang xem ghi chú, báo lỗi khi chọn nguồn hoặc đổi tên, và giữ các thư mục vừa chọn liên tiếp.": "Ouvrez les modèles de prompt pendant la consultation d’une note, affichez les erreurs de sélection des sources ou de renommage et conservez les dossiers sélectionnés rapidement à la suite.",
  "\"price\" phải là object {example}": "\"price\" doit être un objet {example}",
  "\"{field}\" là bắt buộc": "\"{field}\" est obligatoire",
  "\"{field}\" phải là số >= 0 (USD / 1 triệu token)": "\"{field}\" doit être un nombre >= 0 (USD par million de tokens)",

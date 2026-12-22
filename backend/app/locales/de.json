@@ -1,4 +1,5 @@
 {
+ "Mở mẫu prompt khi đang xem ghi chú, báo lỗi khi chọn nguồn hoặc đổi tên, và giữ các thư mục vừa chọn liên tiếp.": "Prompt-Vorlagen beim Lesen einer Notiz öffnen, Fehler beim Auswählen von Quellen oder Umbenennen anzeigen und schnell nacheinander ausgewählte Ordner beibehalten.",
  "\"price\" phải là object {example}": "„price“ muss ein Objekt sein {example}",
  "\"{field}\" là bắt buộc": "„{field}“ ist erforderlich",
  "\"{field}\" phải là số >= 0 (USD / 1 triệu token)": "„{field}“ muss eine Zahl >= 0 sein (USD pro 1 Mio. Token)",
